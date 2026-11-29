@@ -90,15 +90,13 @@ const WARNING_TEXT =
   "Tide Graphs for Porthmadog are not published by authoritative sources and should be considered highly unreliable due to seasonal river flows and poorly understood tidal dynamics in the estuary. This graph is produced by extrapolating from published high water times and heights.";
 
 // The warning is always on the page above the graph. The blocking pop-up on top
-// of it only comes back once this long after it was last acknowledged, rather
-// than on every single graph.
+// of it comes back once a day, rather than on every single graph.
 const ACKNOWLEDGED_KEY = "tidal-graph-warning-acknowledged";
-const ACKNOWLEDGED_FOR_MS = 30 * 24 * 60 * 60 * 1000;
+const todayKey = () => new Date().toDateString();
 
 const hasAcknowledged = () => {
   try {
-    const at = Number(window.localStorage.getItem(ACKNOWLEDGED_KEY));
-    return Number.isFinite(at) && Date.now() - at < ACKNOWLEDGED_FOR_MS;
+    return window.localStorage.getItem(ACKNOWLEDGED_KEY) === todayKey();
   } catch {
     return false; // Storage unavailable (private mode): keep warning every time
   }
@@ -116,7 +114,7 @@ function TideGraphPageComponent() {
   }, []);
   const acknowledge = () => {
     try {
-      window.localStorage.setItem(ACKNOWLEDGED_KEY, String(Date.now()));
+      window.localStorage.setItem(ACKNOWLEDGED_KEY, todayKey());
     } catch {
       // Nothing to do - it will simply ask again next time
     }
