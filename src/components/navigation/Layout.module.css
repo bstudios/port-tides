@@ -1,0 +1,54 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.header {
+  background: var(--mantine-color-body);
+  padding: var(--mantine-spacing-sm) 0;
+}
+
+.headerInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--mantine-spacing-xs);
+}
+
+.title {
+  text-align: center;
+}
+
+.main {
+  flex: 1;
+  padding: var(--mantine-spacing-md) 0;
+}
+
+.footer {
+  border-top: 1px solid var(--mantine-color-default-border);
+  padding: var(--mantine-spacing-sm) 0;
+}
+
+/* From the sm breakpoint the header pins to the top. It is exactly 60px tall
+   there, which the tide table relies on for its sticky column headings. */
+@media (min-width: $mantine-breakpoint-sm) {
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 60px;
+    padding: 0;
+    border-bottom: 1px solid var(--mantine-color-default-border);
+  }
+
+  .headerInner {
+    flex-direction: row;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  .title {
+    text-align: left;
+  }
+}

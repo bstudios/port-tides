@@ -1,3 +1,20 @@
 # https://www.robotstxt.org/robotstxt.html
+
+# Search engines, and assistants fetching a page because a person asked a
+# question (ChatGPT-User, Claude-User, Perplexity-User and the like), are welcome.
 User-agent: *
 Disallow:
+
+# Crawlers that collect pages to train AI models are not: the tidal data is
+# Crown Copyright and is published here under a UKHO licence that does not
+# allow it to be reproduced.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: meta-externalagent
+Disallow: /
+
+Sitemap: https://port-tides.com/sitemap.xml

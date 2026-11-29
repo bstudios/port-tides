@@ -1,4 +1,4 @@
-import { Loader } from "@mantine/core";
+import { Center, Loader } from "@mantine/core";
 import { ClientOnly } from "@tanstack/react-router";
 import { graphDataGenerator } from "./graphDataGenerator";
 import { TidalGraphComponent } from "./TidalGraphComponent";
@@ -18,6 +18,6 @@ export function TidalGraph({
 }) {
   const graphData = graphDataGenerator(highTides);
   return (
-    <ClientOnly fallback={<Loader />}><TidalGraphComponent graphData={graphData} highTides={highTides} sunrise={sunrise} sunset={sunset} startTimestamp={startTimestamp} endTimestamp={endTimestamp} /></ClientOnly>
+    <ClientOnly fallback={<Center mih={380}><Loader /></Center>}><TidalGraphComponent graphData={graphData} highTides={highTides} sunrise={sunrise} sunset={sunset} startTimestamp={startTimestamp} endTimestamp={endTimestamp} /></ClientOnly>
   );
 }

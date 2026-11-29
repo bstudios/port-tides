@@ -1,6 +1,7 @@
 import { etagForMonth, secondsLeftIMonth } from "@/cacheTimings";
-import { Accordion, Button, Card, Group, SimpleGrid, Text } from "@mantine/core";
-import { IconDownload, IconHome } from "@tabler/icons-react";
+import { LinkButton } from "@/components/ui/LinkButton";
+import { Accordion, Card, Group, SimpleGrid, Text } from "@mantine/core";
+import { IconChevronRight, IconHome } from "@tabler/icons-react";
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { DateTime } from "luxon";
 import Layout from "../../components/navigation/Layout";
@@ -20,6 +21,8 @@ export const Route = createFileRoute('/tide-tables/')({
         name: 'description',
         content: 'Downloadable tide tables for Porthmadog, Borth-y-gest, Morfa Bychan and Black Rock Sands',
       },
+      { property: 'og:title', content: 'Downloadable Tide Tables | Porthmadog Tide Times' },
+      { property: 'og:url', content: 'https://port-tides.com/tide-tables' },
     ],
 
     links: [
@@ -35,12 +38,12 @@ export const Route = createFileRoute('/tide-tables/')({
           '@context': 'https://schema.org',
           '@type': 'CollectionPage',
           name: 'Downloadable Tide Tables',
-          description: 'Download free printable tide tables for Porthmadog, Borth-y-gest, and Black Rock Sands. Available in monthly PDF format.',
-          author: {
+          description: 'Free printable tide tables for Porthmadog, Borth-y-gest, and Black Rock Sands. Each month is available as a web page, PDF, CSV and Markdown.',
+          url: 'https://port-tides.com/tide-tables',
+          publisher: {
             '@type': 'Organization',
             name: 'Porthmadog Tide Times',
           },
-          datePublished: new Date().toISOString(),
         }),
       },
     ],
@@ -65,11 +68,9 @@ function Page() {
     <Layout
       title="Downloadable Tide Tables"
       headerButtons={
-        <Link to={"/"}>
-          <Button leftSection={<IconHome size={14} />} variant="light">
-            Homepage
-          </Button>
-        </Link>
+        <LinkButton to="/" leftSection={<IconHome size={14} />} variant="light">
+          Homepage
+        </LinkButton>
       }
     >
       <Accordion
@@ -79,24 +80,24 @@ function Page() {
         {years.map((year) => (
           <Accordion.Item key={year.year} value={year.year + "-tab"}>
             <Accordion.Control>
-              <Text size="xl" fw={500} mb={"xs"}>
+              <Text size="xl" fw={500}>
                 {year.year}
               </Text>
             </Accordion.Control>
             <Accordion.Panel>
-              <SimpleGrid cols={{ base: 1, sm: 3, md: 4 }}>
-                {year.months.map((month, index) => (
+              <SimpleGrid cols={{ base: 2, sm: 3, md: 4 }} spacing="sm">
+                {year.months.map((month) => (
                   <Link
                     to={"/tide-tables/" + month.url}
                     style={{ textDecoration: "none" }}
-                    key={index}
+                    key={month.url}
                   >
-                    <Card shadow="xs" padding={"xs"} key={index}>
-                      <Group justify="space-between">
-                        <Text size="xl" fw={500} mb={"xs"}>
+                    <Card shadow="xs" withBorder padding={"xs"}>
+                      <Group justify="space-between" wrap="nowrap">
+                        <Text size="lg" fw={500}>
                           {month.name}
                         </Text>
-                        <IconDownload />
+                        <IconChevronRight size={18} />
                       </Group>
                     </Card>
                   </Link>
