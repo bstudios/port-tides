@@ -1,11 +1,12 @@
-import { Text } from "@mantine/core";
+import { Stack, Text } from "@mantine/core";
 
 export function DataInformation() {
   return (
-    <>
+    <Stack gap="xs">
       <Text>
-        Tide times for Porthmadog, North Wales, United Kingdom. Times are
-        GMT/BST. Heights shown are heights above chart datum.
+        High water times for Porthmadog, North Wales, United Kingdom. Times are
+        UK local time (GMT in winter, BST in summer). Heights are in metres
+        above chart datum. Low water times are not published for Porthmadog.
       </Text>
       <Text>
         No warranty is provided for the accuracy of data displayed. Tidal Data
@@ -14,6 +15,6 @@ export function DataInformation() {
         (www.ukho.gov.uk). No tidal data may be reproduced without the expressed
         permission of the UKHO licensing department.
       </Text>
-    </>
+    </Stack>
   );
 }

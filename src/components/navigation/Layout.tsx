@@ -1,15 +1,13 @@
-import {
-  AppShell,
-  Box,
-  Center,
-  Container,
-  Group,
-  Title,
-  useMatches,
-} from "@mantine/core";
+import { Container, Group, Title } from "@mantine/core";
 import React from "react";
 import { Footer } from "./Footer";
+import classes from "./Layout.module.css";
 
+/**
+ * One set of markup for every screen size, laid out with CSS. Choosing between
+ * a mobile and a desktop tree in JavaScript meant the server always sent the
+ * mobile one and desktop visitors watched it swap after hydration.
+ */
 export default function Layout({
   children,
   title,
@@ -19,54 +17,28 @@ export default function Layout({
   headerButtons?: React.ReactNode;
   title?: string;
 }) {
-  const showHeader = useMatches({
-    base: false,
-    sm: true,
-  });
   return (
-    <AppShell
-      header={{ height: showHeader && headerButtons && title ? 60 : 0 }}
-      footer={{ height: 60 }}
-      padding="md"
-    >
-      {showHeader && headerButtons && title ? (
-        <AppShell.Header>
-          <Container size="xl">
-            <Group justify="space-between" align="center" mt="xs">
-              <Title size={"h2"} order={1}>
-                {title}
-              </Title>
-              <Box>
-                <Group justify="flex-end">{headerButtons}</Group>
-              </Box>
-            </Group>
+    <div className={classes.page}>
+      {title ? (
+        <header className={classes.header}>
+          <Container size="xl" className={classes.headerInner}>
+            <Title size="h2" order={1} className={classes.title}>
+              {title}
+            </Title>
+            {headerButtons ? (
+              <Group justify="center" gap="xs" wrap="nowrap">
+                {headerButtons}
+              </Group>
+            ) : null}
           </Container>
-        </AppShell.Header>
+        </header>
       ) : null}
-      <AppShell.Main>
-        {!showHeader && headerButtons && title ? (
-          <>
-            <Center>
-              <Title order={1} size={"h2"} hiddenFrom="sm">
-                {title}
-              </Title>
-            </Center>
-            <Group
-              justify="space-between"
-              hiddenFrom="sm"
-              align="center"
-              mt="xs"
-              mb="mb"
-            >
-              {headerButtons}
-            </Group>
-          </>
-        ) : null}
+      <main className={classes.main}>
         <Container size="xl">{children}</Container>
-      </AppShell.Main>
-      <AppShell.Footer>
+      </main>
+      <footer className={classes.footer}>
         <Footer />
-      </AppShell.Footer>
-    </AppShell>
+      </footer>
+    </div>
   );
 }

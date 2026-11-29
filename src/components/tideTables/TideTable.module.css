@@ -1,0 +1,86 @@
+.table th,
+.table td {
+  padding-left: var(--mantine-spacing-xs);
+  padding-right: var(--mantine-spacing-xs);
+}
+
+.tide {
+  white-space: nowrap;
+}
+
+.time {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.height {
+  color: var(--mantine-color-dimmed);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.today {
+  background: var(--mantine-color-blue-light);
+}
+
+.graphLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-xl);
+  color: var(--mantine-color-dimmed);
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 600;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.graphLink:hover {
+  background: var(--mantine-color-default-hover);
+}
+
+/* Narrow screens: the weekday shortens ("Sunday" -> "Sun"), the graph link is
+   icon only, and the sunrise/sunset columns stay out of the way unless asked
+   for. All of it is CSS so the server sends one table for every screen. */
+@media (max-width: $mantine-breakpoint-sm) {
+  .wide {
+    display: none;
+  }
+
+  .table[data-sun='auto'] .sun {
+    display: none;
+  }
+
+  /* With the two extra columns switched on there is no room for time and
+     height side by side, so the height drops underneath. */
+  .table[data-sun='show'] .height {
+    display: block;
+  }
+
+  .table[data-sun='show'] th,
+  .table[data-sun='show'] td {
+    padding-left: 6px;
+    padding-right: 6px;
+    font-size: var(--mantine-font-size-sm);
+  }
+
+  .table th[scope='row'] {
+    white-space: nowrap;
+  }
+}
+
+.table[data-sun='hide'] .sun {
+  display: none;
+}
+
+/* The narrowest phones need tighter cells even without the extra columns. */
+@media (max-width: 24em) {
+  .table th,
+  .table td {
+    padding-left: 6px;
+    padding-right: 6px;
+    font-size: var(--mantine-font-size-sm);
+  }
+}

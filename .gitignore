@@ -21,3 +21,5 @@ todos.json
 
 # Generated files in build process
 public/porthmadog-tides.ical
+public/tide-tables/**/*.md
+public/llms.txt

@@ -1,4 +1,4 @@
-import { Button, Container, Group, Modal, Text } from "@mantine/core";
+import { Anchor, Button, Container, Group, Modal, Text } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { DataInformation } from "./DataInformation";
 
@@ -10,25 +10,22 @@ export function Footer() {
       <Modal
         opened={opened}
         onClose={close}
-        title="Data Information"
+        title="Data information"
         size={"lg"}
       >
         <DataInformation />
       </Modal>
 
       <Container size="xl">
-        <Group justify="space-between" align="center" mt="md">
+        <Group justify="space-between" align="center" gap="xs">
           <Button size="compact-md" variant="outline" onClick={open}>
             Data information
           </Button>
-          <Text>
+          <Text size="sm">
             &copy;2014-{new Date().getFullYear()}{" "}
-            <a
-              href={"https://jbithell.com"}
-              style={{ textDecoration: "none", color: "inherit" }}
-            >
+            <Anchor href={"https://jbithell.com"} c="inherit" inherit>
               James Bithell
-            </a>
+            </Anchor>
           </Text>
         </Group>
       </Container>

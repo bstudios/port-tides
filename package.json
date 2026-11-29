@@ -5,14 +5,15 @@
   "author": "James Bithell",
   "type": "module",
   "scripts": {
-    "dev": "npm run generate-ical && vite dev --port 3000",
-    "build": "npm run generate-ical && vite build",
+    "dev": "npm run generate-ical && npm run generate-llm-files && vite dev --port 3000",
+    "build": "npm run generate-ical && npm run generate-llm-files && vite build",
     "serve": "vite preview",
     "test": "vitest run",
     "deploy": "npm run build && wrangler deploy",
     "preview": "npm run build && vite preview",
     "cf-typegen": "wrangler types",
     "generate-ical": "npx tsx scripts/generate-ical.ts",
+    "generate-llm-files": "npx tsx scripts/generate-llm-files.ts",
     "parse-tides": "npx tsx scripts/parse-tides.ts"
   },
   "dependencies": {

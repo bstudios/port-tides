@@ -1,4 +1,4 @@
-import { MantineProvider, createTheme } from '@mantine/core';
+import { ColorSchemeScript, MantineProvider, createTheme, mantineHtmlProps } from '@mantine/core';
 import '@mantine/core/styles.css';
 import '@mantine/dates/styles.css';
 import { TanStackDevtools } from '@tanstack/react-devtools';
@@ -6,6 +6,7 @@ import { HeadContent, Scripts, createRootRoute, createRoute, redirect } from '@t
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
 
 export const theme = createTheme({});
+const SITE_DESCRIPTION = "Free tidal predictions for the seaside town of Porthmadog and its beautiful estuary. The best place to get tide times for Porthmadog, Borth-y-gest, Morfa Bychan and Black rock sands";
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -21,8 +22,16 @@ export const Route = createRootRoute({
       },
       {
         name: 'description',
-        content: "Free tidal predictions for the seaside town of Porthmadog and its beautiful estuary. The best place to get tide times for Porthmadog, Borth-y-gest, Morfa Bychan and Black rock sands",
-      }
+        content: SITE_DESCRIPTION,
+      },
+      // Child routes override title and description; these are the fallbacks
+      // link previews use when a page is shared.
+      { property: 'og:site_name', content: 'Porthmadog Tide Times' },
+      { property: 'og:type', content: 'website' },
+      { property: 'og:locale', content: 'en_GB' },
+      { property: 'og:image', content: 'https://port-tides.com/icon.png' },
+      { name: 'twitter:card', content: 'summary' },
+      { name: 'color-scheme', content: 'light dark' },
     ],
     links: [
       {
@@ -40,13 +49,16 @@ export const Route = createRootRoute({
   },
 })
 function RootDocument({ children }: { children: React.ReactNode }) {
+  // MantineProvider sits inside <body>: it renders <style> tags of its own,
+  // and wrapped around <html> those ended up outside the document.
   return (
-    <MantineProvider theme={theme}>
-      <html lang="en">
-        <head>
-          <HeadContent />
-        </head>
-        <body>
+    <html lang="en" {...mantineHtmlProps}>
+      <head>
+        <ColorSchemeScript defaultColorScheme="auto" />
+        <HeadContent />
+      </head>
+      <body>
+        <MantineProvider theme={theme} defaultColorScheme="auto">
           {children}
           <TanStackDevtools
             config={{
@@ -59,17 +71,17 @@ function RootDocument({ children }: { children: React.ReactNode }) {
               },
             ]}
           />
-          <Scripts />
-          {/* Cloudflare Web Analytics */}
-          <script
-            defer
-            src="https://static.cloudflareinsights.com/beacon.min.js"
-            data-cf-beacon='{"token": "76db1fe9db1d4f84a59c500789b9d26e"}'
-          />
-          {/* End Cloudflare Web Analytics */}
-        </body>
-      </html>
-    </MantineProvider>
+        </MantineProvider>
+        <Scripts />
+        {/* Cloudflare Web Analytics */}
+        <script
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "76db1fe9db1d4f84a59c500789b9d26e"}'
+        />
+        {/* End Cloudflare Web Analytics */}
+      </body>
+    </html>
   )
 }
 export const historicalTablesRedirect = createRoute({

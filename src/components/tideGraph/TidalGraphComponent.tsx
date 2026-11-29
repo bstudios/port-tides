@@ -111,7 +111,7 @@ export function TidalGraphComponent({
   endTimestamp: number;
   graphData: Array<{ date: number; Height: number }>;
 }) {
-  const isMobile = useMediaQuery('(max-width: 50em)');
+  const isMobile = useMediaQuery('(max-width: 48em)');
   const [config, setLocalStorageConfig] = useLocalStorage({
     key: 'tidal-graph-config',
     defaultValue: defaultConfig,
@@ -137,31 +137,32 @@ export function TidalGraphComponent({
   return (
     <>
       <LineChart
-        h={800}
+        h={isMobile ? 380 : 560}
         className={classes.root}
         data={todayGraphData}
         gridAxis="none"
         dataKey="date"
-        xAxisLabel="Date"
-        yAxisLabel="Height"
+        xAxisLabel="Time (UK local)"
+        yAxisLabel="Height above chart datum"
         yAxisProps={{
           domain: [0, 5.5],
           allowDataOverflow: false,
           interval: "equidistantPreserveStart",
-          tickCount: 28,
+          tickCount: isMobile ? 12 : 28,
           type: "number",
         }}
         xAxisProps={{
           tickFormatter: (value: number) =>
-            DateTime.fromMillis(value * 1000).setZone('Europe/London').toFormat("h a"),
-          padding: { left: 30, right: 30 },
-          interval: "equidistantPreserveStart",
+            DateTime.fromMillis(value * 1000).setZone('Europe/London').toFormat("HH:mm"),
+          padding: isMobile ? { left: 5, right: 20 } : { left: 30, right: 30 },
+          interval: isMobile ? 0 : "equidistantPreserveStart",
           allowDecimals: false,
           domain: [startTimestamp, endTimestamp],
           type: "number",
-          ticks: Array.from(Array(25).keys()).map(
-            (i) => startTimestamp + i * 60 * 60
-          ),
+          // Every six hours on a phone, where 25 labels cannot fit
+          ticks: Array.from(Array(25).keys())
+            .filter((i) => !isMobile || i % 6 === 0)
+            .map((i) => startTimestamp + i * 60 * 60),
         }}
         tooltipProps={{
           content: ({ label, payload }) => (
@@ -203,22 +204,23 @@ export function TidalGraphComponent({
           ] : []),
         ]}
       />
-      <Paper shadow="xl" withBorder p="md" mb="xl" mt="md">
+      <Paper withBorder p="md" mt="md">
         <Stack gap="md">
           <Divider label="Tide Height & Port Entry Tools" labelPosition="center" />
 
           <SegmentedControl
+            fullWidth
             orientation={isMobile ? "vertical" : "horizontal"}
             value={config.toolMode}
             onChange={(value) => setConfig({ toolMode: value as any })}
             data={[
-              { label: 'None', value: 'none' },
+              { label: 'Off', value: 'none' },
               {
                 label: (
                   <Center>
                     <Group gap="xs">
                       <IconLineHeight size={16} />
-                      <span>Find times for a target height</span>
+                      <span>Times for a height</span>
                     </Group>
                   </Center>
                 ),
@@ -229,7 +231,7 @@ export function TidalGraphComponent({
                   <Center>
                     <Group gap="xs">
                       <IconClock size={16} />
-                      <span>Find other times with the same height as a target time</span>
+                      <span>Same height as a time</span>
                     </Group>
                   </Center>
                 ),
@@ -240,7 +242,8 @@ export function TidalGraphComponent({
 
           {config.toolMode === 'height' && (
             <NumberInput
-              label="Target Tide Height"
+              label="Target tide height"
+              description="Shows the estimated times the tide reaches this height"
               value={config.targetHeight}
               onChange={(val) => setConfig({ targetHeight: Number(val) })}
               min={0}
@@ -253,7 +256,8 @@ export function TidalGraphComponent({
 
           {config.toolMode === 'time' && (
             <TimePicker
-              label="Target Time"
+              label="Target time"
+              description="Shows the other times the tide is estimated to be at the same height as it is at this time"
               withDropdown
               value={config.targetTime ? `${config.targetTime.substring(0, 2)}:${config.targetTime.substring(2, 4)}` : undefined}
               onChange={(val) => setConfig({
@@ -267,15 +271,15 @@ export function TidalGraphComponent({
               <Text fw={500} size="sm" mb={4}>Estimated times that tide will be {effectiveTargetHeight.toFixed(2)}m high:</Text>
               <Group gap="xs">
                 {resultTimes.map(r => (
-                  <Paper key={r.time} withBorder px="xs" py={2} radius="sm" bg="blue.0">
+                  <Paper key={r.time} withBorder px="xs" py={2} radius="sm" bg="var(--mantine-color-blue-light)" c="var(--mantine-color-blue-light-color)">
                     <Group gap={4}>
-                      {r.direction === 'rising' && <IconArrowUp size={14} color="var(--mantine-color-blue-9)" />}
-                      {r.direction === 'falling' && <IconArrowDown size={14} color="var(--mantine-color-blue-9)" />}
-                      {r.direction === 'flat' && <IconMinus size={14} color="var(--mantine-color-blue-9)" />}
-                      <Text size="sm" fw={700} c="blue.9">
+                      {r.direction === 'rising' && <IconArrowUp size={14} />}
+                      {r.direction === 'falling' && <IconArrowDown size={14} />}
+                      {r.direction === 'flat' && <IconMinus size={14} />}
+                      <Text size="sm" fw={700}>
                         {DateTime.fromMillis(r.time * 1000).setZone('Europe/London').toFormat("HH:mm")}
                       </Text>
-                      <Text size="xs" c="blue.7" fw={500} style={{ textTransform: 'capitalize' }}>
+                      <Text size="xs" fw={500} style={{ textTransform: 'capitalize' }}>
                         {r.direction === 'flat' ? 'peak/trough' : r.direction}
                       </Text>
                     </Group>
