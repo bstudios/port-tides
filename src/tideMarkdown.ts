@@ -35,18 +35,15 @@ export const monthMarkdown = (
   pdf: TidesJson_PDFObject,
   days: TidesJson_ScheduleObject[]
 ): string => {
-  const rows = days.map((day) => {
-    const cells = [0, 1].flatMap((i) => {
-      const tide = day.groups[i];
-      return tide ? [formatTime(tide.time), height(tide.height)] : ["", ""];
-    });
-    return `| ${[
-      day.date,
-      DateTime.fromSQL(day.date).toFormat("cccc"),
-      ...cells,
-      day.sunrise,
-      day.sunset,
-    ].join(" | ")} |`;
+  // One self-contained line per day rather than a table: a program that
+  // searches for a date gets everything it needs on that line, with labels,
+  // instead of a row whose meaning depends on a header thirty lines above it.
+  const lines = days.map((day) => {
+    const highWater = day.groups
+      .map((tide) => `${formatTime(tide.time)} (${height(tide.height)} m)`)
+      .join(" and ");
+    const weekday = DateTime.fromSQL(day.date).toFormat("cccc");
+    return `- ${day.date} (${weekday}): high water ${highWater}; sunrise ${day.sunrise}, sunset ${day.sunset}`;
   });
 
   return `# Porthmadog tide times: ${pdf.name}
@@ -55,13 +52,13 @@ High water (high tide) predictions for Porthmadog, North Wales, United Kingdom. 
 
 - Times: ${timeZoneNote(days)} 24-hour clock.
 - Heights: metres above chart datum.
-- High water only. Low water times are not published for Porthmadog; an empty cell means there is one high water that day.
+- High water only. Low water times are not published for Porthmadog. Some days have one high water rather than two.
 - Web page: ${SITE_URL}/tide-tables/${pdf.url}
 - Other formats: [PDF](${SITE_URL}/tide-tables/${pdf.filename}), [CSV](${SITE_URL}/tide-tables/${pdf.url}.csv)
 
-| Date | Day | 1st high water | Height (m) | 2nd high water | Height (m) | Sunrise | Sunset |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-${rows.join("\n")}
+## High water by date
+
+${lines.join("\n")}
 
 ${CAVEATS}
 

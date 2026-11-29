@@ -33,11 +33,11 @@ describe("monthMarkdown", () => {
     day("2026-11-16", ["12:20:00", "3.776"]),
   ]);
 
-  it("writes one self-describing row per day", () => {
-    expect(markdown).toContain("| 2026-11-01 | Sunday | 00:16 | 4.2 | 12:46 | 4.2 | 07:14 | 16:48 |");
+  it("writes one self-describing line per day", () => {
+    expect(markdown).toContain("- 2026-11-01 (Sunday): high water 00:16 (4.2 m) and 12:46 (4.2 m); sunrise 07:14, sunset 16:48");
   });
-  it("leaves the second tide empty on days with one high water", () => {
-    expect(markdown).toContain("| 2026-11-16 | Monday | 12:20 | 3.8 |  |  | 07:14 | 16:48 |");
+  it("lists a single high water on days that only have one", () => {
+    expect(markdown).toContain("- 2026-11-16 (Monday): high water 12:20 (3.8 m); sunrise 07:14, sunset 16:48");
   });
   it("states the time zone in force", () => {
     expect(markdown).toContain("GMT (UTC+0) for the whole of this month");
