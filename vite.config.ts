@@ -9,8 +9,10 @@ const config = defineConfig({
   resolve: { tsconfigPaths: true },
   plugins: [
     devtools(),
-    cloudflare({ viteEnvironment: { name: 'ssr' } }),
+    cloudflare({ viteEnvironment: { name: 'ssr' } }), // Reads cloudflare.config.ts
     tanstackStart({
+      // Route discovery reports the tide tables index as "/tide-tables/", and links to it as "/tide-tables". Keep only the latter in the sitemap.
+      pages: [{ path: '/tide-tables/', sitemap: { exclude: true } }],
       prerender: {
         enabled: true,
         crawlLinks: true, // Render dynamic routes like the tide table pages because they are linked to from pages
