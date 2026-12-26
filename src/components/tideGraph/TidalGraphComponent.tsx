@@ -7,8 +7,8 @@ import { DateTime } from "luxon";
 import classes from './TidalGraph.module.css';
 
 interface ChartTooltipProps {
-  label: string;
-  payload: Record<string, any>[] | undefined;
+  label: string | number | undefined;
+  payload: ReadonlyArray<Record<string, any>> | undefined;
   highTides: Array<{ timestamp: number; height: number }>;
 }
 

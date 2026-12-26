@@ -19,7 +19,7 @@ export const getPDFs = createServerFn({ method: 'GET' }).handler(async () => {
 })
 
 export const getTidesForMonth = createServerFn({ method: 'GET' })
-  .inputValidator((d: { url: string }) => d)
+  .validator((d: { url: string }) => d)
   .handler(async ({ data }) => {
     const { url } = data;
     const tidalData = TidalData();
@@ -50,7 +50,7 @@ export const getTidesForMonth = createServerFn({ method: 'GET' })
   });
 
 export const getTidesForGraph = createServerFn({ method: 'GET' })
-  .inputValidator((d: { date: string }) => d)
+  .validator((d: { date: string }) => d)
   .handler(async ({ data }) => {
     const { date } = data;
     const tides = TidalData();
@@ -103,7 +103,7 @@ export const getTidesForGraph = createServerFn({ method: 'GET' })
     return { day, nextDay, previousDay, highTides, graphStartTimestamp, graphEndTimestamp };
   });
 
-export const getHomepageTides = createServerFn({ method: 'GET' }).inputValidator((d: { daysToDisplay: number }) => d)
+export const getHomepageTides = createServerFn({ method: 'GET' }).validator((d: { daysToDisplay: number }) => d)
   .handler(async ({ data }) => {
     const { daysToDisplay } = data;
     if (daysToDisplay < 1 || daysToDisplay > 10) {

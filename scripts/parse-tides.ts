@@ -2,7 +2,7 @@ import { DateTime } from 'luxon';
 import fs from 'node:fs';
 import path from 'node:path';
 import PDFDocument from 'pdfkit';
-import SunCalc from 'suncalc';
+import * as SunCalc from 'suncalc';
 
 const RAW_DATA_DIR = path.resolve('data/rawData');
 const OUTPUT_FILE = path.resolve('data/tides.json');
@@ -569,6 +569,12 @@ async function main() {
     // We want times for the day at noon to avoid edge cases?
     const noon = dt.set({ hour: 12 }).toJSDate();
     const sunTimes = SunCalc.getTimes(noon, LAT, LON);
+
+    // suncalc returns null when the sun does not rise or set that day, which
+    // never happens at Porthmadog's latitude
+    if (!sunTimes.sunrise || !sunTimes.sunset) {
+      throw new Error(`No sunrise or sunset calculated for ${dateKey}`);
+    }
 
     // Format sunrise/set as HH:mm
     const sunrise = DateTime.fromJSDate(sunTimes.sunrise).setZone('Europe/London').toFormat('HH:mm');
