@@ -21,7 +21,7 @@ The site runs on Cloudflare Workers and uses the [Cloudflare CLI](https://develo
 | Branch | Build command | Deploy command |
 | --- | --- | --- |
 | `main` | `npm run build` | `npx cf deploy --prebuilt` |
-| Any other | `npm run build` | `npx cf workers versions create --prebuilt` (uploads a preview version, no production traffic) |
+| Any other | `npm run build` | `npm run upload-preview` (uploads a preview version named after the branch, no production traffic) |
 
 ## Copyright Information 
 

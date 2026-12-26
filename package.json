@@ -14,7 +14,8 @@
     "cf-typegen": "cf workers types",
     "generate-ical": "tsx scripts/generate-ical.ts",
     "generate-llm-files": "tsx scripts/generate-llm-files.ts",
-    "parse-tides": "tsx scripts/parse-tides.ts"
+    "parse-tides": "tsx scripts/parse-tides.ts",
+    "upload-preview": "sh scripts/upload-preview.sh"
   },
   "dependencies": {
     "@mantine/charts": "^9.9.2",
