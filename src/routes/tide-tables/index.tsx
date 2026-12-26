@@ -50,8 +50,8 @@ export const Route = createFileRoute('/tide-tables/')({
   }),
   headers: async () => {
     // Cache the page for the duration of the month, as essentially the page only ever changes at the end of the month when a new month is added
-    const expiry = await secondsLeftIMonth()
-    const etag = await etagForMonth()
+    const expiry = secondsLeftIMonth()
+    const etag = etagForMonth()
     return {
       'Cache-Control': `public, max-age=${expiry}, s-maxage=${expiry}, must-revalidate`,
       'ETag': etag,

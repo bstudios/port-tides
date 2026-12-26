@@ -9,16 +9,16 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SitemapRouteImport } from './routes/sitemap'
-import { Route as IcalRouteImport } from './routes/ical'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as IcalRouteImport } from './routes/ical'
+import { Route as SitemapRouteImport } from './routes/sitemap'
+import { Route as TideGraphDateRouteImport } from './routes/tide-graph/$date'
 import { Route as TideTablesIndexRouteImport } from './routes/tide-tables/index'
 import { Route as TideTablesSplatRouteImport } from './routes/tide-tables/$'
-import { Route as TideGraphDateRouteImport } from './routes/tide-graph/$date'
 
-const SitemapRoute = SitemapRouteImport.update({
-  id: '/sitemap',
-  path: '/sitemap',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IcalRoute = IcalRouteImport.update({
@@ -26,9 +26,14 @@ const IcalRoute = IcalRouteImport.update({
   path: '/ical',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const SitemapRoute = SitemapRouteImport.update({
+  id: '/sitemap',
+  path: '/sitemap',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TideGraphDateRoute = TideGraphDateRouteImport.update({
+  id: '/tide-graph/$date',
+  path: '/tide-graph/$date',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TideTablesIndexRoute = TideTablesIndexRouteImport.update({
@@ -41,11 +46,6 @@ const TideTablesSplatRoute = TideTablesSplatRouteImport.update({
   path: '/tide-tables/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TideGraphDateRoute = TideGraphDateRouteImport.update({
-  id: '/tide-graph/$date',
-  path: '/tide-graph/$date',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -53,7 +53,7 @@ export interface FileRoutesByFullPath {
   '/sitemap': typeof SitemapRoute
   '/tide-graph/$date': typeof TideGraphDateRoute
   '/tide-tables/$': typeof TideTablesSplatRoute
-  '/tide-tables': typeof TideTablesIndexRoute
+  '/tide-tables/': typeof TideTablesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -80,7 +80,7 @@ export interface FileRouteTypes {
     | '/sitemap'
     | '/tide-graph/$date'
     | '/tide-tables/$'
-    | '/tide-tables'
+    | '/tide-tables/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -110,11 +110,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/sitemap': {
-      id: '/sitemap'
-      path: '/sitemap'
-      fullPath: '/sitemap'
-      preLoaderRoute: typeof SitemapRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ical': {
@@ -124,17 +124,24 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IcalRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/sitemap': {
+      id: '/sitemap'
+      path: '/sitemap'
+      fullPath: '/sitemap'
+      preLoaderRoute: typeof SitemapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tide-graph/$date': {
+      id: '/tide-graph/$date'
+      path: '/tide-graph/$date'
+      fullPath: '/tide-graph/$date'
+      preLoaderRoute: typeof TideGraphDateRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tide-tables/': {
       id: '/tide-tables/'
       path: '/tide-tables'
-      fullPath: '/tide-tables'
+      fullPath: '/tide-tables/'
       preLoaderRoute: typeof TideTablesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
@@ -143,13 +150,6 @@ declare module '@tanstack/react-router' {
       path: '/tide-tables/$'
       fullPath: '/tide-tables/$'
       preLoaderRoute: typeof TideTablesSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tide-graph/$date': {
-      id: '/tide-graph/$date'
-      path: '/tide-graph/$date'
-      fullPath: '/tide-graph/$date'
-      preLoaderRoute: typeof TideGraphDateRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
